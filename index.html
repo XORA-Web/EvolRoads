@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" class="ld"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EvolRoads</title>
 <meta name="description" content="A free road trip game from Bengaluru to Kerala on the real map. Drive, fly, ride the metro and trains.">
-<meta name="theme-color" content="#1b1d20">
+<meta name="theme-color" content="#170f22"><meta name="color-scheme" content="dark">
 <style>
 :root{--bg:#cfd8e0;--fg:#1b1b1b;--btn:rgba(255,255,255,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a24;--fg:#f3f3f3;--btn:rgba(40,40,55,.78)}}
@@ -28,7 +28,35 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 #ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.5);color:#fff;text-align:center;padding:20px}
 #ov h1{margin:0 0 6px;font-size:28px}#ov p{margin:4px 0;opacity:.92;font-size:14px}
 #ov button{margin-top:18px;padding:14px 34px;font-size:18px;font-weight:700;border:0;border-radius:30px;background:#ffb300;color:#222}
-</style></head><body>
+</style><style>
+@font-face{font-family:Anek;src:url(assets/f/lat.woff2) format('woff2');font-weight:300 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:AnekI;src:url(assets/f/tam.woff2) format('woff2');font-weight:700;unicode-range:U+0B80-0BFF}
+@font-face{font-family:AnekI;src:url(assets/f/mal.woff2) format('woff2');font-weight:700;unicode-range:U+0D00-0D7F}
+/* nothing of the game shows until it is ready */
+html,body{background:#170f22}.ld body>:not(#ld){visibility:hidden}
+#ld{position:fixed;inset:0;z-index:90;background:#170f22;color:#fff6ef;font-family:Anek,"Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;overflow:hidden;transition:opacity .9s;--g:linear-gradient(96deg,#ff4d8d 0%,#ff7c5c 46%,#ffc766 100%);--x:52px}#ld.off{opacity:0;pointer-events:none}#ld.off .l-b,#ld.off .l-tip,#ld.off .xm{opacity:0;transition:opacity .12s}#ld *{box-sizing:border-box}
+.l-pic{position:absolute;inset:0;opacity:0;transition:opacity .6s}.l-pic.in{opacity:1}.l-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:l-z 24s ease-in-out infinite alternate}.l-pic img+img{opacity:0;animation:l-s 21s linear 7s infinite both}.l-pic img+img+img{animation-delay:14s}
+@keyframes l-z{to{transform:scale(1.07)}}@keyframes l-s{0%{opacity:0;transform:scale(1.06)}5%,33%{opacity:1}38%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+#ld:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,12,42,.72) 0,rgba(28,12,42,.36) 30%,rgba(28,12,42,0) 60%),linear-gradient(0deg,rgba(28,12,42,.94) 0,rgba(28,12,42,.62) 20%,rgba(28,12,42,0) 46%)}
+.l-t,.l-b{position:absolute;left:var(--x);right:var(--x);z-index:1}.l-t{top:30px}.l-t b{display:block;font-size:clamp(46px,min(8.4vw,15vh),132px);line-height:.95;font-weight:800;font-stretch:125%;letter-spacing:-.035em;text-shadow:0 3px 26px rgba(28,12,42,.35)}.l-t b i{font-style:normal;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;padding-right:.05em}.l-t p{font-size:21px;font-weight:450;line-height:1.45;margin:10px 0 0;color:#fbeee6}
+.l-b{bottom:104px}.l-st{font-size:21px;font-weight:650;margin:0 0 13px;max-width:34em;line-height:1.35}.l-st button{font:700 18px Anek,system-ui,sans-serif;margin-left:14px;border:0;border-radius:7px;padding:8px 18px 6px;background:var(--g);color:#1d0e1a;cursor:pointer}
+.l-bar{height:7px;position:relative;overflow:hidden;-webkit-mask:repeating-linear-gradient(90deg,#000 0 46px,transparent 46px 64px);mask:repeating-linear-gradient(90deg,#000 0 46px,transparent 46px 64px);background:rgba(255,240,228,.26)}.l-bar i,.l-bar s{position:absolute;inset:0;transition:transform .3s ease-out;will-change:transform}.l-bar i{overflow:hidden;transform:translateX(-100%)}.l-bar s{background:var(--g);transform:translateX(100%)}
+.l-tip{position:absolute;z-index:1;left:var(--x);bottom:38px;font-size:18px;font-weight:500;color:#f0e0e4}.l-tip span{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;animation:l-t 30s linear infinite both}.l-tip span:nth-child(1){animation-delay:-.5s}.l-tip span:nth-child(2){animation-delay:4.5s}.l-tip span:nth-child(3){animation-delay:9.5s}.l-tip span:nth-child(4){animation-delay:14.5s}.l-tip span:nth-child(5){animation-delay:19.5s}
+.l-tip span:nth-child(6){animation-delay:24.5s}@keyframes l-t{0%{opacity:0}1.67%,15%{opacity:1}16.67%,100%{opacity:0}}.l-tip kbd{font:650 14px Anek,system-ui,sans-serif;background:rgba(255,246,239,.94);color:#170f22;border-radius:4px;padding:3px 8px 1px;margin:0 2px}
+/* the maker's mark: opening, title, pause menu, results and credits, never while playing */
+.xm{position:absolute;z-index:3;right:52px;bottom:20px;display:flex;align-items:center;gap:13px;font:500 15px/1.3 Anek,"Segoe UI",Roboto,system-ui,sans-serif;color:#fff6ef;text-align:left;text-shadow:0 1px 8px rgba(20,8,30,.7)}.xm p{margin:0}.xm a{color:inherit;text-decoration:none}.xm a:hover,.xm a:focus-visible{text-decoration:underline;text-underline-offset:3px}.xm .xi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:9px;background:#fff}.xm .xi svg{width:32px;height:29px}.xm .xn{font-size:19px;font-weight:700;line-height:1.2}.xm .xs{display:flex;gap:15px}.xm .xs a{display:flex;align-items:center;gap:5px}.xm .xs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;margin-top:-2px}.xm .xc{font-size:13.5px;color:#dccbd6}
+@media(max-width:900px){#ld{--x:22px}.l-tip{display:none}.l-b{bottom:112px}.l-t p{font-size:17px;max-width:20em}.l-st{font-size:18px}#ld .xm{left:22px;right:22px}}@media(pointer:coarse){.l-tip{display:none}}
+@media(min-width:1000px) and (max-height:760px){.l-t{top:22px}.l-t b{font-size:clamp(52px,14vh,100px)}.l-t p{margin-top:6px;font-size:19px}}
+@media(max-height:480px){.l-t{top:18px}.l-b{bottom:92px}#ld .xm{bottom:12px}}
+@media(prefers-reduced-motion:reduce){.l-pic img{animation:none}}
+</style>
+<link rel="preload" as="image" href="assets/l/1.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="assets/f/lat.woff2" crossorigin>
+</head><body>
+<div id="ld"><div class="l-pic"><img src="assets/l/1.webp" alt=""><img src="assets/l/2.webp" alt="" fetchpriority="low"><img src="assets/l/3.webp" alt="" fetchpriority="low"></div>
+<div class="l-t"><b>Evol<i>Roads</i></b><p>A road trip from Bengaluru to Kerala, on the real map.</p></div>
+<div class="l-b"><p class="l-st" role="status">Loading cars, people and trees</p><div class="l-bar" aria-hidden="true"><i><s></s></i></div></div>
+<div class="l-tip" aria-hidden="true"><span>Press <kbd>F</kbd> to get in or out of any vehicle.</span><span>Press <kbd>M</kbd> for the map, then click a place to get a route.</span><span>Press <kbd>H</kbd> to honk. Traffic in front moves over.</span><span>Press <kbd>V</kbd> to change the camera or sit in the cabin.</span><span>On a metro platform, press <kbd>T</kbd> to take the train.</span><span>Press <kbd>N</kbd> to change the time of day and <kbd>X</kbd> for rain.</span></div>
+<div class="xm"><a class="xi" href="https://www.instagram.com/hey.xora/" target="_blank" rel="noopener" aria-label="XORA on Instagram, hey.xora"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M4 4h26l66 82H70z" fill="#0c0c14"/><path d="M96 4H70L4 86h26z" fill="#2A3DFF"/></svg></a><div><p class="xn">Built by XORA</p><p class="xs"><a href="https://www.instagram.com/hey.xora/" target="_blank" rel="noopener" aria-label="XORA on Instagram, hey.xora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zM12 8.300a3.700 3.700 0 100 7.400 3.700 3.700 0 000-7.400M17 6.900h.02"/></svg>@hey.xora</a></p><p class="xc">© 2026 XORA Web Studio. <span>All rights reserved.</span></p></div></div></div>
 <div id="hud"><div id="sp">0 <small>km/h</small></div><div id="st">MG Road</div><div id="wl"></div><div id="clk"></div><div class="bar"><i id="bhp"></i></div><div class="bar n"><i id="bnt"></i></div><div id="gps"></div><div id="mis"></div></div>
 <canvas id="mm"></canvas><div id="msg"></div><div id="vg"></div><div id="sl"></div>
 <button class="b" id="bl" style="left:12px">◀</button>
@@ -38,11 +66,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 <button class="b s" id="bh" style="right:12px">📯</button>
 <button class="b s" id="bz" style="right:68px">⟲</button>
 <button class="b s" id="bf" style="right:124px">🚪</button>
-<button class="b s" id="bm" style="left:12px">⚡</button>
 <button class="b s" id="bn" style="left:68px">🌙</button>
 <button class="b s" id="bw" style="left:124px">🌧</button>
 <button class="b s" id="brd" style="left:180px">📻</button>
-
 <button id="ba">AUTO</button>
 <button id="gear">⚙</button>
 <div id="setp"><div id="sth"><b>⚙ Settings</b><button id="stx">✕</button></div><div id="stt"></div><div id="stb"></div></div>
@@ -51,26 +77,25 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 <button class="b s" id="bmt" style="left:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px));display:none">🚇</button>
 <button class="b s" id="bd" style="right:68px;bottom:calc(152px + env(safe-area-inset-bottom,0px))">⤵</button>
 <div id="ov"><h1></h1><p></p><p></p><p></p><p></p><p></p><p></p><button id="go"></button></div>
-
-<div id="ld"><div class="mlst"><div class="cp">NH 44</div><div class="bd"><b lang="ml">തൃശ്ശൂർ</b><span>Thrissur</span><strong><em>480</em> km</strong></div></div><div class="rd"><i></i></div><p>Bengaluru to Kerala</p></div>
-<style>
-@font-face{font-family:Anek;src:url(assets/f/lat.woff2) format('woff2');font-weight:300 800;font-stretch:75% 125%;font-display:swap}
-@font-face{font-family:AnekI;src:url(assets/f/tam.woff2) format('woff2');font-weight:700;unicode-range:U+0B80-0BFF}
-@font-face{font-family:AnekI;src:url(assets/f/mal.woff2) format('woff2');font-weight:700;unicode-range:U+0D00-0D7F}
-#ld{position:fixed;inset:0;z-index:90;background:#1b1d20;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4f1e8;transition:opacity 1s;font-family:Anek,system-ui,sans-serif;overflow:hidden}#ld.off{opacity:0;pointer-events:none}
-.mlst{width:172px;position:relative;filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}.mlst .cp{background:#f7b916;color:#17181a;border-radius:86px 86px 0 0;height:78px;display:flex;align-items:flex-end;justify-content:center;font-weight:800;font-size:25px;padding-bottom:8px;box-sizing:border-box}
-.mlst .bd{background:#f2eee2;color:#17181a;text-align:center;padding:16px 8px 20px;box-shadow:inset -14px 0 0 rgba(0,0,0,.07)}.mlst b{display:block;font:700 27px/1.25 AnekI,sans-serif}.mlst span{display:block;font-size:17px;font-weight:600}.mlst strong{display:block;font-size:26px;font-weight:700;margin-top:8px}.mlst em{font-style:normal;font-size:50px;font-weight:800;font-stretch:80%;line-height:1;font-variant-numeric:tabular-nums}
-.rd{width:100%;height:58px;background:#2a2d31;border-top:3px solid #d9d4c5;position:relative;overflow:hidden}.rd i{position:absolute;left:-140px;right:-140px;top:26px;height:5px;background:repeating-linear-gradient(90deg,#f2eee2 0 64px,transparent 64px 128px);animation:rd .8s linear infinite}@keyframes rd{to{transform:translateX(-128px)}}
-#ld p{font-size:17px;font-weight:500;margin:22px 0 0;color:#cfcabd}@media(prefers-reduced-motion:reduce){.rd i{animation:none}}
-</style>
 <script>
-(()=>{const L=document.getElementById('ld'),B=L.querySelector('em'),T='asph pave conc bric gras mudd bark'.split(' ');window.__IMG={};if(location.hash==='#prof'){window.__T=[];window.__m=n=>__T.push([n,performance.now()|0])}
-let d=0,sh=480,tg=480;const n=T.length+2,st=()=>{d++;tg=Math.round(480-480*d/n)},tk=setInterval(()=>{if(sh>tg){sh=Math.max(tg,sh-Math.ceil((sh-tg)/5));B.textContent=sh}},40);
-const im=k=>new Promise(r=>{const i=new Image(),e=setTimeout(r,9000);i.onload=()=>{window.__IMG[k]=i;clearTimeout(e);st();r()};i.onerror=()=>{clearTimeout(e);st();r()};i.src='assets/t/'+k+'.webp'}),
-sc=u=>new Promise((r,x)=>{const s=document.createElement('script');s.src=u;s.onload=()=>{st();r()};s.onerror=x;document.body.appendChild(s)});
-window.__opened=()=>{B.textContent='0';clearInterval(tk);L.classList.add('off');setTimeout(()=>L.remove(),1100)};
-let bad=0;addEventListener('error',e=>{if(!window.__ready&&/game\.js/.test(e.filename||'')){bad=1;msg()}});const msg=()=>{L.querySelector('p').textContent='The game could not start. Check your internet and open the page again.'};
-const pre=document.createElement('link');pre.rel='preload';pre.as='script';pre.href='game.js?v=1f1c8041';document.head.appendChild(pre);
-Promise.all([sc('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'),...T.map(im)]).then(()=>new Promise(r=>setTimeout(r,420))).then(()=>sc('game.js?v=1f1c8041')).then(()=>{if(bad)return;window.__ready=performance.now();setTimeout(window.__opened,260)}).catch(msg)})();
+(()=>{const D=document,L=D.getElementById('ld'),q=s=>L.querySelector(s),ST=q('.l-st'),BI=q('.l-bar i'),BS=q('.l-bar s'),PC=q('.l-pic'),T='asph pave conc bric gras mudd bark'.split(' '),SZ={"v":2050522,"t":705356,"f":328642,"p":442488,"js":542042,"three":150000,"asph":145062,"pave":65920,"conc":55964,"bric":47530,"gras":119122,"mudd":66178,"bark":15126};window.__IMG={};window.__XM=q('.xm').outerHTML;if(location.hash==='#prof'){window.__T=[];window.__m=n=>__T.push([n,performance.now()|0])}
+const p1=q('img'),pin=()=>PC.classList.add('in');p1.complete&&p1.naturalWidth?pin():p1.onload=pin;
+const VG=!('ontouchstart' in window)&&window.WebGL2RenderingContext&&window.DecompressionStream&&!/[?&]classic\b/.test(location.search),
+bar=(p,ms,e)=>{[[BI,p-100],[BS,100-p]].forEach(a=>{a[0].style.transition='transform '+ms+'ms '+(e||'ease-out');a[0].style.transform='translateX('+a[1]+'%)'})};
+let got=0,bad=0;const all=SZ.js+SZ.three+T.reduce((a,k)=>a+SZ[k],0)+(VG?SZ.v+SZ.t+SZ.f+SZ.p:0),add=n=>{got+=n;if(!bad)bar(Math.min(70,70*got/all),320)};
+const msg=t=>{if(bad===2)return;bad=2;ST.textContent=typeof t==='string'?t:'The game could not start. Check your internet, then try again.';const b=D.createElement('button');b.textContent='Try again';b.onclick=()=>location.reload();ST.appendChild(b)};
+addEventListener('error',e=>{if(!window.__ready&&/game\.js/.test(e.filename||''))msg()});
+{const c=D.createElement('canvas');if(!(c.getContext('webgl')||c.getContext('experimental-webgl'))){msg('This browser cannot show 3D graphics. Open the game in a recent version of Chrome, Edge, Firefox or Safari.');return}}
+const im=k=>new Promise(r=>{const i=new Image(),e=setTimeout(r,9000),z=()=>{clearTimeout(e);add(SZ[k]);r()};i.onload=()=>{window.__IMG[k]=i;z()};i.onerror=z;i.src='assets/t/'+k+'.webp'}),
+sc=u=>new Promise((r,x)=>{const s=D.createElement('script');s.src=u;s.onload=r;s.onerror=x;D.body.appendChild(s)}),
+gb=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.body.pipeThrough(new TransformStream({transform(c,t){add(c.length);t.enqueue(c)}}))}),
+pk=(a,b)=>VG?Promise.all([gb(a).then(s=>new Response(s.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()).then(b=>new Uint8Array(b)),gb(b).then(s=>new Response(s).arrayBuffer()).then(b=>{const D=new DataView(b),n=D.getUint32(0,true);let o=4+4*n;return Promise.all(Array.from({length:n},(_,i)=>{const l=D.getUint32(4+4*i,true),q=new Blob([new Uint8Array(b,o,l)],{type:'image/webp'});o+=l;return createImageBitmap(q)}))})]).catch(()=>null):Promise.resolve(null);
+window.__VP=pk('assets/v/v.gz?ea4d96','assets/v/t.bin?ea4d96');window.__FP=pk('assets/v/f.gz?ea4d96','assets/v/p.bin?ea4d96');
+const pre=D.createElement('link'),prl=new Promise(r=>{const e=setTimeout(r,20000);pre.onload=pre.onerror=()=>{clearTimeout(e);add(SZ.js);r()}});pre.rel='preload';pre.as='script';pre.href='game.js?v=9259a290';D.head.appendChild(pre);
+const nf=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,60))));let tb=0;
+/* open once the picture runs smoothly */
+window.__opened=()=>{if(!L.isConnected||L.classList.contains('off'))return;bar(100,240);setTimeout(()=>{D.documentElement.classList.remove('ld');L.classList.add('off');setTimeout(()=>L.remove(),950)},260)};
+const settle=()=>{let n=0,p=performance.now();const t0=p,f=t=>{n=t-p<90?n+1:0;p=t;if(n>8||t-t0>8000){try{localStorage.setItem('evb',Math.round(performance.now()-tb))}catch(e){}window.__opened()}else requestAnimationFrame(f)};requestAnimationFrame(f)};
+Promise.all([sc('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(()=>add(SZ.three)),prl,...T.map(im),Promise.race([Promise.all([window.__VP,window.__FP]),new Promise(r=>setTimeout(r,14000))])]).then(nf).then(()=>{let e=6500;try{e=+localStorage.getItem('evb')||e}catch(_){}ST.textContent='Building the city';bar(97,Math.min(24000,Math.max(2500,e*1.1)),'cubic-bezier(.25,.6,.45,1)');tb=performance.now();return nf()}).then(()=>sc('game.js?v=9259a290')).then(()=>{if(bad)return;window.__ready=performance.now();settle()}).catch(msg)})();
 </script>
 </body></html>
